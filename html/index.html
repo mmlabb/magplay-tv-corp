@@ -41,9 +41,9 @@
     getWhatsAppLink(plano) {
         let msg = '';
         if (plano === 'start') {
-            msg = 'Olá! Quero iniciar o teste de 30 dias do plano START.';
+            msg = `Olá! Gostaria de contratar o Plano START (${this.billing}).`;
         } else {
-            msg = `Olá! Tenho interesse no Plano PRO (${this.billing}).`;
+            msg = `Olá! Gostaria de contratar o Plano PRO (${this.billing}).`;
         }
         return `${this.baseUrl}?text=${encodeURIComponent(msg)}`;
     },
@@ -57,9 +57,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
                 <div class="flex items-center">
-                    <span class="text-2xl font-extrabold tracking-tighter text-slate-900">
-                        <svg height="44" viewBox="0 0 687 195" fill="none"
-                            xmlns="http://www.w3.org/2000/svg">
+                    <a href="#" class="inline-block">
+                        <svg height="44" viewBox="0 0 687 195" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path
                                 d="M0.0165096 8.33459C0.00350887 2.02469 6.95928 -1.81585 12.2923 1.55666L43.4675 21.2712C49.712 25.2202 47.7236 34.7999 40.4233 35.9373L9.29872 40.7868C4.45454 41.5416 0.0772219 37.8013 0.0671207 32.8987L0.0165096 8.33459ZM0.383008 186.214C0.396009 192.524 7.36753 196.336 12.6866 192.942L43.7801 173.099C50.0083 169.124 47.9804 159.553 40.6755 158.446L9.53138 153.725C4.68415 152.99 0.322297 156.748 0.332398 161.651L0.383008 186.214ZM7.12158 70.4832C3.13288 71.0058 0.152648 74.4091 0.160936 78.4319L0.238121 115.894C0.246409 119.916 3.24019 123.307 7.23066 123.814L99.2436 135.494C101.101 135.73 102.981 135.307 104.559 134.299L152.609 103.594C157.542 100.442 157.529 93.2316 152.585 90.0965L104.487 59.599C102.905 58.5959 101.021 58.1797 99.1638 58.4231L7.12158 70.4832Z"
                                 fill="#484ebf" />
@@ -83,9 +82,7 @@
                                 d="M204.501 129.255V37.0457H227.949L254.162 98.1675H254.689L280.64 37.0457H303.956V129.255H286.172V64.972H285.645L263.252 116.083H244.942L222.811 64.972H222.284V129.255H204.501Z"
                                 fill="#484ebf" />
                         </svg>
-
-                        <!-- Mag<span class="mag-text-gradient">Play</span> -->
-                    </span>
+                    </a>
                 </div>
                 <div class="hidden md:flex space-x-8 items-center text-sm font-bold">
                     <a href="#sobre" class="hover:text-indigo-600 transition text-slate-600">O QUE É</a>
@@ -137,7 +134,7 @@
                     </div>
                     <a :href="getWhatsAppLink('start')"
                         class="inline-flex items-center justify-center mag-gradient text-white text-lg font-extrabold py-5 px-10 rounded-2xl transition-all transform hover:scale-105 shadow-xl shadow-indigo-500/20">
-                        👉 Testar Gratuitamente
+                        👉 Começar Agora
                     </a>
                 </div>
 
@@ -146,17 +143,14 @@
                     x-init="setInterval(() => { active = active === 0 ? 1 : 0 }, 5000)">
                     <div class="mag-gradient p-1 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
                         <div class="bg-slate-900 rounded-[2.3rem] overflow-hidden aspect-video relative">
-                            <!-- Slide 1 -->
                             <div class="absolute inset-0 transition-opacity duration-1000"
                                 :class="active === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'">
                                 <img src="./treinoss.gif" alt="Exemplo Academia" class="w-full h-full object-cover">
                             </div>
-                            <!-- Slide 2 -->
                             <div class="absolute inset-0 transition-opacity duration-1000"
                                 :class="active === 1 ? 'opacity-100 z-10' : 'opacity-0 z-0'">
                                 <img src="./mercados.gif" alt="Exemplo Mercado" class="w-full h-full object-cover">
                             </div>
-                            <!-- Overlay Label -->
                             <div
                                 class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 bg-black/60 backdrop-blur-md px-4 py-1 rounded-full border border-white/10">
                                 <p class="text-[10px] text-white font-bold tracking-[0.2em] uppercase">Exemplos Reais
@@ -371,22 +365,19 @@
                         </li>
                     </ul>
 
-                    <div class="bg-green-50 p-5 rounded-2xl mb-8 border border-green-100">
-                        <div class="flex items-center gap-2 mb-2">
-                            <i class="fas fa-gift text-green-600"></i>
-                            <p class="text-xs font-bold text-green-800 uppercase tracking-widest">
-                                Teste gratuito de 30 dias
-                            </p>
+                    <div class="bg-slate-100 p-5 rounded-2xl mb-8 border border-slate-200">
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="fas fa-info-circle text-slate-400"></i>
+                            <h5 class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Informação
+                                Contratual</h5>
                         </div>
-                        <p class="text-[11px] text-green-700 leading-relaxed">
-                            Teste na prática, sem risco. Ideal para começar e validar resultados no seu próprio negócio.
-                            (Exclusivo Plano Start)
-                        </p>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">Renovação simples. Sem taxas de
+                            instalação ocultas.</p>
                     </div>
 
                     <a :href="getWhatsAppLink('start')"
                         class="block text-center py-5 rounded-2xl border-2 border-slate-900 text-slate-900 font-black hover:bg-slate-900 hover:text-white transition uppercase tracking-widest text-sm shadow-md">
-                        Testar Gratuitamente
+                        Quero o Plano Start
                     </a>
                 </div>
 
@@ -468,10 +459,9 @@
                             <h5 class="text-[10px] font-black text-indigo-400 uppercase tracking-widest">Condição
                                 Contratual</h5>
                         </div>
-                        <p class="text-xs text-white/80 leading-relaxed font-medium">Contrato mínimo de 6 meses. Não
-                            possui teste de 30 dias.</p>
-                        <p class="text-[10px] text-slate-400 mt-2 italic">Ideal para quem quer vender mais, destacar
-                            campanhas e ter uma comunicação estratégica.</p>
+                        <p class="text-xs text-white/80 leading-relaxed font-medium">Contrato mínimo de 6 meses.</p>
+                        <p class="text-[10px] text-slate-400 mt-2 italic">Ideal para quem quer vender mais e ter uma
+                            comunicação estratégica.</p>
                     </div>
 
                     <a :href="getWhatsAppLink('pro')"
@@ -483,7 +473,7 @@
         </div>
     </section>
 
-    <!-- CLAREZA SOBRE A GRADE (ATUALIZADA) -->
+    <!-- CLAREZA SOBRE A GRADE -->
     <section class="py-24 bg-white border-y border-slate-100">
         <div class="max-w-6xl mx-auto px-4">
             <div class="text-center mb-16">
@@ -494,7 +484,6 @@
             </div>
 
             <div class="grid md:grid-cols-3 gap-12">
-                <!-- Conteúdos Essenciais -->
                 <div class="bg-slate-50 p-8 rounded-[2rem] border border-slate-100 relative">
                     <div
                         class="w-14 h-14 rounded-2xl mag-gradient text-white flex items-center justify-center text-xl font-bold mb-6 shadow-lg shadow-indigo-200">
@@ -513,7 +502,6 @@
                     </ul>
                 </div>
 
-                <!-- O diferencial Pro -->
                 <div
                     class="bg-indigo-50 p-8 rounded-[2rem] border border-indigo-100 relative ring-2 ring-indigo-500/20">
                     <div
@@ -533,7 +521,6 @@
                     </ul>
                 </div>
 
-                <!-- A Experiência -->
                 <div class="bg-slate-900 p-8 rounded-[2rem] text-white relative">
                     <div
                         class="w-14 h-14 rounded-2xl bg-white/10 text-indigo-400 flex items-center justify-center text-xl font-bold mb-6">
@@ -563,7 +550,7 @@
     </section>
 
     <!-- OFERTA PILOTO -->
-    <section class="py-24 bg-orange-50 relative overflow-hidden">
+    <!-- <section class="py-24 bg-orange-50 relative overflow-hidden">
         <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
             <h2 class="text-2xl md:text-3xl font-black text-orange-600 mb-6 uppercase tracking-tighter italic">🟠 OFERTA
                 PILOTO — RISCO ZERO (APENAS PLANO START)</h2>
@@ -582,7 +569,7 @@
             </a>
         </div>
         <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-orange-200 rounded-full opacity-30 blur-3xl"></div>
-    </section>
+    </section> -->
 
     <!-- INFORMAÇÕES IMPORTANTES -->
     <section class="py-16 bg-slate-900 text-white border-t border-white/5">
@@ -615,7 +602,7 @@
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="py-24 bg-slate-50">
+    <section id="faq" class="py-24 bg-slate-50 border-t border-slate-200">
         <div class="max-w-3xl mx-auto px-4">
             <h2
                 class="text-center text-3xl font-extrabold mb-16 italic underline decoration-indigo-500 decoration-4 underline-offset-8 uppercase tracking-widest">
@@ -664,17 +651,17 @@
                         player de forma rápida.
                     </div>
                 </details>
-                <details class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                <!-- <details class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
                     <summary
                         class="flex justify-between items-center p-6 cursor-pointer font-extrabold text-slate-900 group-open:bg-indigo-50 transition">
                         Tem contrato de fidelidade?
                         <i class="fas fa-chevron-down group-open:rotate-180 transition text-indigo-500"></i>
                     </summary>
                     <div class="p-6 text-slate-600 text-sm leading-relaxed border-t border-slate-100">
-                        Não trabalhamos com multas de fidelidade. Você continua com o serviço porque ele traz resultados
-                        para o seu negócio.
+                        No Plano Start não trabalhamos com multas de fidelidade. No Plano Pro, devido à estratégia
+                        personalizada, solicitamos permanência mínima conforme detalhado no plano.
                     </div>
-                </details>
+                </details> -->
             </div>
         </div>
     </section>
@@ -682,7 +669,7 @@
     <!-- FINAL CTA -->
     <footer class="py-24 mag-gradient text-white text-center">
         <div class="max-w-4xl mx-auto px-4">
-            <h2 class="text-4xl md:text-6xl font-extrabold mb-8 leading-tight tracking-tighter">Sua TV
+            <h2 class="text-4xl md:text-6xl font-extrabold mb-8 leading-tight uppercase tracking-tighter">Sua TV
                 trabalhando pela sua marca.</h2>
             <p class="text-xl mb-12 opacity-80 font-medium italic">📍 Atendemos Santa Maria-DF e toda região
                 administrativa.</p>
@@ -691,7 +678,7 @@
                 FALAR COM UM ESPECIALISTA
             </a>
             <div class="mt-20 pt-10 border-t border-white/10 text-xs font-bold uppercase tracking-[0.2em] opacity-50">
-                &copy; 2026 Magmeta Soluções - Todos os direitos reservados.
+                &copy; 2024 MagPlay - Todos os direitos reservados.
             </div>
         </div>
     </footer>
