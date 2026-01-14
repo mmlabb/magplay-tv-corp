@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MagPlay - TV Corporativa Profissional em Santa Maria-DF</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .mag-gradient {
+            background: linear-gradient(45deg, #484ebf, #8e5bd0);
+        }
+
+        .mag-text-gradient {
+            background: linear-gradient(45deg, #484ebf, #8e5bd0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        [x-cloak] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased" x-data="{ 
+    billing: 'mensal',
+    baseUrl: 'https://wa.me/5561995217659',
+    getWhatsAppLink(plano) {
+        let msg = '';
+        if (plano === 'start') {
+            msg = 'Olá! Quero iniciar o teste de 30 dias do plano START.';
+        } else {
+            msg = `Olá! Tenho interesse no Plano PRO (${this.billing}).`;
+        }
+        return `${this.baseUrl}?text=${encodeURIComponent(msg)}`;
+    },
+    getSaibaMaisLink() {
+        return `${this.baseUrl}?text=${encodeURIComponent('Olá! Gostaria de saber mais informações do plano corporativo.')}`;
+    }
+}">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <span class="text-2xl font-extrabold tracking-tighter text-slate-900">
+                        <svg height="44" viewBox="0 0 687 195" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M0.0165096 8.33459C0.00350887 2.02469 6.95928 -1.81585 12.2923 1.55666L43.4675 21.2712C49.712 25.2202 47.7236 34.7999 40.4233 35.9373L9.29872 40.7868C4.45454 41.5416 0.0772219 37.8013 0.0671207 32.8987L0.0165096 8.33459ZM0.383008 186.214C0.396009 192.524 7.36753 196.336 12.6866 192.942L43.7801 173.099C50.0083 169.124 47.9804 159.553 40.6755 158.446L9.53138 153.725C4.68415 152.99 0.322297 156.748 0.332398 161.651L0.383008 186.214ZM7.12158 70.4832C3.13288 71.0058 0.152648 74.4091 0.160936 78.4319L0.238121 115.894C0.246409 119.916 3.24019 123.307 7.23066 123.814L99.2436 135.494C101.101 135.73 102.981 135.307 104.559 134.299L152.609 103.594C157.542 100.442 157.529 93.2316 152.585 90.0965L104.487 59.599C102.905 58.5959 101.021 58.1797 99.1638 58.4231L7.12158 70.4832Z"
+                                fill="#484ebf" />
+                            <path
+                                d="M627.285 155.601L639.741 125.046L638.482 121.878L611.741 63.9181H631.105L649.942 106.335H650.469L667.33 63.9181H686.299L646.122 155.601H627.285Z"
+                                fill="#484ebf" />
+                            <path
+                                d="M572.692 130.836C567.511 130.836 563.208 129.958 559.783 128.201C556.446 126.445 553.987 124.074 552.406 121.088C550.826 118.102 550.035 114.809 550.035 111.209C550.035 107.169 551.045 103.612 553.065 100.539C555.173 97.4649 558.334 95.0938 562.549 93.4252C566.765 91.6689 572.078 90.7907 578.488 90.7907H594.954C594.954 87.5414 594.471 84.8629 593.505 82.7553C592.627 80.6476 591.222 79.0669 589.29 78.013C587.446 76.9592 585.075 76.4323 582.177 76.4323C578.752 76.4323 575.81 77.2227 573.351 78.8034C570.98 80.2963 569.487 82.6674 568.872 85.9167H551.616C552.143 81.0867 553.724 76.9153 556.358 73.4026C559.08 69.8898 562.637 67.1674 567.028 65.2354C571.507 63.3034 576.556 62.3374 582.177 62.3374C588.5 62.3374 593.945 63.3912 598.511 65.4989C603.078 67.5187 606.59 70.5485 609.049 74.5881C611.508 78.54 612.738 83.37 612.738 89.0782V129.255H597.984L596.14 119.112H595.613C594.208 121.044 592.671 122.757 591.003 124.25C589.422 125.743 587.666 126.972 585.733 127.938C583.801 128.904 581.738 129.607 579.542 130.046C577.347 130.573 575.063 130.836 572.692 130.836ZM578.488 117.136C580.947 117.136 583.055 116.741 584.811 115.951C586.656 115.073 588.236 113.931 589.554 112.526C590.871 111.121 591.881 109.496 592.583 107.652C593.374 105.72 593.901 103.744 594.164 101.724H580.464C577.742 101.724 575.503 102.075 573.746 102.778C572.078 103.393 570.848 104.315 570.058 105.544C569.267 106.686 568.872 108.047 568.872 109.628C568.872 111.209 569.267 112.57 570.058 113.711C570.848 114.853 571.99 115.731 573.483 116.346C574.976 116.873 576.644 117.136 578.488 117.136Z"
+                                fill="#484ebf" />
+                            <path d="M526.376 129.255V37.0457H544.159V129.255H526.376Z" fill="#484ebf" />
+                            <path
+                                d="M449.927 155.601V63.9181H464.813L465.866 75.3785H466.393C468.062 72.6561 470.038 70.3289 472.321 68.3969C474.692 66.4649 477.371 64.972 480.356 63.9181C483.43 62.8643 486.767 62.3374 490.368 62.3374C496.603 62.3374 502.004 63.8303 506.57 66.8162C511.137 69.7142 514.694 73.7538 517.24 78.9351C519.787 84.1164 521.06 90.0003 521.06 96.5867C521.06 103.173 519.787 109.057 517.24 114.238C514.694 119.42 511.093 123.503 506.439 126.489C501.784 129.387 496.252 130.836 489.841 130.836C484.747 130.836 480.313 129.87 476.536 127.938C472.848 125.918 469.906 123.547 467.711 120.825V155.601H449.927ZM485.23 116.346C488.831 116.346 491.949 115.512 494.583 113.843C497.305 112.175 499.369 109.891 500.774 106.993C502.267 104.007 503.014 100.582 503.014 96.7184C503.014 92.7666 502.267 89.3417 500.774 86.4436C499.369 83.4578 497.305 81.1306 494.583 79.4621C491.949 77.7935 488.831 76.9592 485.23 76.9592C481.718 76.9592 478.6 77.7935 475.878 79.4621C473.155 81.1306 471.048 83.4578 469.555 86.4436C468.062 89.3417 467.315 92.7666 467.315 96.7184C467.315 100.582 468.062 104.007 469.555 106.993C471.048 109.891 473.155 112.175 475.878 113.843C478.6 115.512 481.718 116.346 485.23 116.346Z"
+                                fill="#484ebf" />
+                            <path
+                                d="M409.173 157.182C402.938 157.182 397.449 156.435 392.707 154.942C388.052 153.449 384.408 151.21 381.773 148.224C379.227 145.326 377.953 141.813 377.953 137.686C377.953 134.612 378.743 131.802 380.324 129.255C381.905 126.621 384.232 124.25 387.306 122.142C390.379 119.946 394.156 118.058 398.634 116.478L405.089 125.303C401.225 126.621 398.415 128.201 396.659 130.046C394.902 131.89 394.024 133.997 394.024 136.369C394.024 138.125 394.639 139.618 395.868 140.847C397.185 142.077 398.986 142.999 401.269 143.614C403.552 144.316 406.187 144.667 409.173 144.667C412.159 144.667 414.661 144.316 416.681 143.614C418.701 142.911 420.238 141.901 421.292 140.584C422.345 139.354 422.872 137.905 422.872 136.237C422.872 133.866 422.038 132.022 420.37 130.704C418.701 129.475 415.452 128.684 410.622 128.333C406.143 127.982 402.191 127.499 398.766 126.884C395.341 126.182 392.311 125.391 389.677 124.513C387.13 123.547 384.935 122.493 383.091 121.352C381.246 120.21 379.753 119.068 378.612 117.927V114.897L392.707 100.407L403.113 104.359L388.887 120.166L393.629 112.262C394.507 112.614 395.429 112.965 396.395 113.316C397.361 113.667 398.547 114.019 399.952 114.37C401.445 114.721 403.289 115.073 405.484 115.424C407.768 115.687 410.622 115.995 414.047 116.346C419.843 116.785 424.585 117.795 428.273 119.376C431.962 120.956 434.684 123.108 436.44 125.83C438.197 128.553 439.075 131.89 439.075 135.842C439.075 139.267 437.977 142.604 435.782 145.853C433.674 149.19 430.425 151.912 426.034 154.02C421.643 156.128 416.023 157.182 409.173 157.182ZM409.304 109.891C403.772 109.891 398.986 108.837 394.946 106.73C390.994 104.622 387.921 101.768 385.725 98.1674C383.617 94.5669 382.564 90.5711 382.564 86.1802C382.564 81.7893 383.617 77.7935 385.725 74.1929C387.921 70.5924 390.994 67.7383 394.946 65.6306C398.986 63.4351 403.772 62.3374 409.304 62.3374C414.837 62.3374 419.579 63.4351 423.531 65.6306C427.571 67.7383 430.644 70.5924 432.752 74.1929C434.86 77.7935 435.913 81.7893 435.913 86.1802C435.913 90.5711 434.86 94.5669 432.752 98.1674C430.644 101.768 427.571 104.622 423.531 106.73C419.579 108.837 414.837 109.891 409.304 109.891ZM409.173 96.9819C412.685 96.9819 415.496 96.1037 417.603 94.3473C419.799 92.5031 420.896 89.7808 420.896 86.1802C420.896 82.5796 419.799 79.9011 417.603 78.1448C415.496 76.3006 412.729 75.3785 409.304 75.3785C405.792 75.3785 402.938 76.3006 400.742 78.1448C398.634 79.9011 397.581 82.5796 397.581 86.1802C397.581 89.7808 398.634 92.5031 400.742 94.3473C402.938 96.1037 405.748 96.9819 409.173 96.9819ZM419.974 75.9054L417.076 63.9181H444.476V73.5343L419.974 75.9054Z"
+                                fill="#484ebf" />
+                            <path
+                                d="M332.505 130.836C327.324 130.836 323.02 129.958 319.596 128.201C316.258 126.445 313.8 124.074 312.219 121.088C310.638 118.102 309.848 114.809 309.848 111.209C309.848 107.169 310.858 103.612 312.877 100.539C314.985 97.4649 318.147 95.0938 322.362 93.4252C326.577 91.6689 331.89 90.7907 338.301 90.7907H354.767C354.767 87.5414 354.284 84.8629 353.318 82.7553C352.44 80.6476 351.035 79.0669 349.103 78.013C347.258 76.9592 344.887 76.4323 341.989 76.4323C338.564 76.4323 335.622 77.2227 333.164 78.8034C330.792 80.2963 329.3 82.6674 328.685 85.9167H311.428C311.955 81.0867 313.536 76.9153 316.171 73.4026C318.893 69.8898 322.45 67.1674 326.841 65.2354C331.319 63.3034 336.369 62.3374 341.989 62.3374C348.312 62.3374 353.757 63.3912 358.324 65.4989C362.89 67.5187 366.403 70.5485 368.862 74.5881C371.321 78.54 372.55 83.37 372.55 89.0782V129.255H357.797L355.952 119.112H355.426C354.02 121.044 352.484 122.757 350.815 124.25C349.234 125.743 347.478 126.972 345.546 127.938C343.614 128.904 341.55 129.607 339.355 130.046C337.159 130.573 334.876 130.836 332.505 130.836ZM338.301 117.136C340.76 117.136 342.868 116.741 344.624 115.951C346.468 115.073 348.049 113.931 349.366 112.526C350.683 111.121 351.693 109.496 352.396 107.652C353.186 105.72 353.713 103.744 353.977 101.724H340.277C337.554 101.724 335.315 102.075 333.559 102.778C331.89 103.393 330.661 104.315 329.87 105.544C329.08 106.686 328.685 108.047 328.685 109.628C328.685 111.209 329.08 112.57 329.87 113.711C330.661 114.853 331.802 115.731 333.295 116.346C334.788 116.873 336.457 117.136 338.301 117.136Z"
+                                fill="#484ebf" />
+                            <path
+                                d="M204.501 129.255V37.0457H227.949L254.162 98.1675H254.689L280.64 37.0457H303.956V129.255H286.172V64.972H285.645L263.252 116.083H244.942L222.811 64.972H222.284V129.255H204.501Z"
+                                fill="#484ebf" />
+                        </svg>
+
+                        <!-- Mag<span class="mag-text-gradient">Play</span> -->
+                    </span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center text-sm font-bold">
+                    <a href="#sobre" class="hover:text-indigo-600 transition text-slate-600">O QUE É</a>
+                    <a href="#planos" class="hover:text-indigo-600 transition text-slate-600">PLANOS</a>
+                    <a href="#faq" class="hover:text-indigo-600 transition text-slate-600">DÚVIDAS</a>
+                    <a :href="getSaibaMaisLink()"
+                        class="mag-gradient text-white px-6 py-2.5 rounded-full hover:opacity-90 transition shadow-md">
+                        Falar agora
+                    </a>
+                </div>
+                <div class="md:hidden text-indigo-600">
+                    <i class="fas fa-bars text-2xl"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative bg-slate-900 pt-24 pb-32 overflow-hidden">
+        <div
+            class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-[500px] h-[500px] mag-gradient rounded-full opacity-10 blur-[100px]">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <div
+                        class="inline-flex items-center space-x-2 bg-white/10 border border-white/20 px-4 py-2 rounded-full mb-8">
+                        <i class="fas fa-map-marker-alt text-indigo-400"></i>
+                        <span class="text-white text-xs font-bold uppercase tracking-widest">Santa Maria-DF e
+                            região</span>
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-tight">
+                        Transforme a TV do seu negócio em um <span class="mag-text-gradient">canal profissional</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl mx-auto lg:mx-0">
+                        Nós criamos e atualizamos o conteúdo para valorizar sua marca e ajudar você a vender mais. Sem
+                        esforço.
+                    </p>
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4 mb-10">
+                        <div class="flex items-center space-x-2 text-white/80 text-sm font-semibold">
+                            <i class="fas fa-check-circle text-green-400"></i> <span>Sempre atualizado</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-white/80 text-sm font-semibold">
+                            <i class="fas fa-check-circle text-green-400"></i> <span>Design Profissional</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-white/80 text-sm font-semibold">
+                            <i class="fas fa-check-circle text-green-400"></i> <span>Zero dor de cabeça</span>
+                        </div>
+                    </div>
+                    <a :href="getWhatsAppLink('start')"
+                        class="inline-flex items-center justify-center mag-gradient text-white text-lg font-extrabold py-5 px-10 rounded-2xl transition-all transform hover:scale-105 shadow-xl shadow-indigo-500/20">
+                        👉 Testar Gratuitamente
+                    </a>
+                </div>
+
+                <!-- CARROSSEL DE GIFS -->
+                <div class="relative" x-data="{ active: 0 }"
+                    x-init="setInterval(() => { active = active === 0 ? 1 : 0 }, 5000)">
+                    <div class="mag-gradient p-1 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
+                        <div class="bg-slate-900 rounded-[2.3rem] overflow-hidden aspect-video relative">
+                            <!-- Slide 1 -->
+                            <div class="absolute inset-0 transition-opacity duration-1000"
+                                :class="active === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'">
+                                <img src="./treinoss.gif" alt="Exemplo Academia" class="w-full h-full object-cover">
+                            </div>
+                            <!-- Slide 2 -->
+                            <div class="absolute inset-0 transition-opacity duration-1000"
+                                :class="active === 1 ? 'opacity-100 z-10' : 'opacity-0 z-0'">
+                                <img src="./mercados.gif" alt="Exemplo Mercado" class="w-full h-full object-cover">
+                            </div>
+                            <!-- Overlay Label -->
+                            <div
+                                class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 bg-black/60 backdrop-blur-md px-4 py-1 rounded-full border border-white/10">
+                                <p class="text-[10px] text-white font-bold tracking-[0.2em] uppercase">Exemplos Reais
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- O QUE É A MAGPLAY -->
+    <section id="sobre" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="w-full md:w-1/2">
+                    <h2 class="text-sm font-black tracking-[0.3em] text-indigo-600 mb-4">O QUE É A MAGPLAY</h2>
+                    <h3
+                        class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6 italic underline decoration-indigo-500 decoration-4 underline-offset-8">
+                        A TV do seu negócio vira uma ferramenta de vendas.
+                    </h3>
+                    <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                        Você não precisa ser designer ou técnico. Nós instalamos o player e cuidamos de toda a arte e
+                        atualizações mensais.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-5 bg-slate-50 border-l-4 border-indigo-500 rounded-r-xl">
+                            <h4 class="font-extrabold text-slate-900 mb-1 uppercase text-sm">Vitrine</h4>
+                            <p class="text-xs text-slate-500">Exponha seus produtos com brilho.</p>
+                        </div>
+                        <div class="p-5 bg-slate-50 border-l-4 border-purple-500 rounded-r-xl">
+                            <h4 class="font-extrabold text-slate-900 mb-1 uppercase text-sm">Informativo</h4>
+                            <p class="text-xs text-slate-500">Comunique avisos e horários.</p>
+                        </div>
+                        <div class="p-5 bg-slate-50 border-l-4 border-indigo-500 rounded-r-xl">
+                            <h4 class="font-extrabold text-slate-900 mb-1 uppercase text-sm">Marca</h4>
+                            <p class="text-xs text-slate-500">Reforce sua identidade visual.</p>
+                        </div>
+                        <div class="p-5 bg-slate-50 border-l-4 border-purple-500 rounded-r-xl">
+                            <h4 class="font-extrabold text-slate-900 mb-1 uppercase text-sm">Vendas</h4>
+                            <p class="text-xs text-slate-500">Destaque promoções do dia.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <div
+                        class="mag-gradient p-12 rounded-[3.5rem] text-center text-white shadow-2xl relative overflow-hidden">
+                        <i class="fas fa-bolt absolute -top-10 -right-10 text-[12rem] opacity-10"></i>
+                        <h4 class="text-2xl font-black mb-4 uppercase tracking-tighter">Zero dor de cabeça</h4>
+                        <p class="text-indigo-50 font-medium">Equipamento em comodato. Suporte técnico incluso. Criação
+                            profissional feita por nós.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARA QUEM É -->
+    <section class="py-20 mag-gradient text-white">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-12">Quem usa MagPlay?</h2>
+            <div class="grid grid-cols-2 md:grid-cols-6 gap-8 mb-16">
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-3"><i
+                            class="fas fa-cut text-2xl"></i></div>
+                    <span class="font-bold text-sm uppercase tracking-wider">Barbearias</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-3"><i
+                            class="fas fa-spa text-2xl"></i></div>
+                    <span class="font-bold text-sm uppercase tracking-wider">Salões</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-3"><i
+                            class="fas fa-stethoscope text-2xl"></i></div>
+                    <span class="font-bold text-sm uppercase tracking-wider">Clínicas</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-3"><i
+                            class="fas fa-dumbbell text-2xl"></i></div>
+                    <span class="font-bold text-sm uppercase tracking-wider">Academias</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-3"><i
+                            class="fas fa-utensils text-2xl"></i></div>
+                    <span class="font-bold text-sm uppercase tracking-wider">Restaurantes</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-3"><i
+                            class="fas fa-shopping-bag text-2xl"></i></div>
+                    <span class="font-bold text-sm uppercase tracking-wider">Lojas</span>
+                </div>
+            </div>
+            <div class="bg-black/10 p-8 rounded-3xl border border-white/10 inline-block">
+                <p class="text-xl md:text-2xl font-light italic">
+                    "Se o cliente espera — ele olha para a TV. <strong class="font-extrabold">Sua marca precisa estar
+                        lá.</strong>"
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLANOS -->
+    <section id="planos" class="py-24 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-sm font-black text-indigo-600 tracking-widest mb-3 uppercase">MAGPLAY TV CORPORATIVA
+                </h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4 leading-tight">
+                    Comunicação profissional para sua TV vender mais, todos os dias.
+                </h3>
+                <p class="text-lg text-slate-600 max-w-3xl mx-auto mb-8">
+                    Conteúdos curtos, objetivos e pensados para manter a atenção do cliente no ambiente físico.<br>
+                    <span class="font-bold text-indigo-600">Nós cuidamos de tudo para sua TV nunca ficar parada, feia ou
+                        desatualizada.</span>
+                </p>
+
+                <!-- Alternador Mensal/Semestral -->
+                <div class="inline-flex items-center bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200">
+                    <button @click="billing = 'mensal'"
+                        :class="billing === 'mensal' ? 'bg-slate-900 text-white shadow-lg' : 'text-slate-500 hover:bg-slate-50'"
+                        class="px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all">
+                        Mensal
+                    </button>
+                    <button @click="billing = 'semestral'"
+                        :class="billing === 'semestral' ? 'bg-slate-900 text-white shadow-lg' : 'text-slate-500 hover:bg-slate-50'"
+                        class="px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all flex items-center">
+                        Semestral
+                        <span class="ml-2 bg-green-100 text-green-700 text-[9px] px-2 py-0.5 rounded-full">-17%
+                            OFF</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-stretch">
+                <!-- PLANO START -->
+                <div
+                    class="bg-white rounded-[2.5rem] p-10 shadow-xl border border-slate-200 transition-all hover:scale-[1.02] flex flex-col ">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i class="fas fa-square text-yellow-400 text-lg"></i>
+                        <h4 class="text-lg font-black text-slate-900 uppercase tracking-tighter">PLANO START</h4>
+                    </div>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">Programação Essencial
+                        para Valorizar sua Marca</p>
+
+                    <div class="flex flex-col mb-4">
+                        <div class="flex items-baseline">
+                            <span class="text-4xl font-black text-slate-900"
+                                x-text="billing === 'mensal' ? 'R$ 199' : 'R$ 169'"></span>
+                            <span class="text-slate-400 font-bold ml-2">/ mês</span>
+                        </div>
+                        <p x-show="billing === 'semestral'" x-cloak
+                            class="text-[11px] font-bold text-green-600 uppercase mt-1">
+                            <i class="fas fa-tags mr-1"></i> Preço exclusivo do plano semestral
+                        </p>
+                    </div>
+
+                    <p class="text-[10px] font-bold text-indigo-500 uppercase tracking-widest mb-4 italic">Valor por TV
+                        / dispositivo</p>
+                    <p class="text-xs bg-indigo-50 text-indigo-800 p-2 rounded-lg font-semibold inline-block mb-6"><i
+                            class="fas fa-check mr-1"></i> Player MagPlay incluso em comodato</p>
+
+                    <p class="text-sm text-slate-600 mb-8 font-medium">Ideal para quem quer começar com uma comunicação
+                        profissional, clara e eficiente dentro do próprio espaço.</p>
+
+                    <div class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4 border-b pb-2">O que
+                        está incluso:</div>
+
+                    <ul class="space-y-4 mb-10 flex-grow">
+                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            5 conteúdos ativos na programação
+                        </li>
+                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                            <i class="fas fa-clock text-green-500 mt-1 mr-3"></i>
+                            <span>Até 15 segundos por conteúdo <br><span
+                                    class="text-[10px] text-slate-400 font-normal">(tempo ideal para manter a
+                                    atenção)</span></span>
+                        </li>
+                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <div>
+                                Conteúdos livres para uso como preferir:
+                                <ul class="list-disc ml-4 mt-1 text-xs text-slate-500 space-y-1 font-normal">
+                                    <li>Apresentação da marca</li>
+                                    <li>Serviços e valores</li>
+                                    <li>Produtos e destaques</li>
+                                    <li>Chamadas para ação (CTAs)</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            Templates padrão MagPlay, já validados
+                        </li>
+                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            Motion design incluso
+                        </li>
+                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            Programação organizada e mantida mensalmente
+                        </li>
+                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            Barra fixa com hora, clima e identidade
+                        </li>
+                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                            <i class="fas fa-star text-yellow-400 mt-1 mr-3"></i>
+                            Nós cuidamos de tudo: criação, organização e funcionamento
+                        </li>
+                    </ul>
+
+                    <div class="bg-green-50 p-5 rounded-2xl mb-8 border border-green-100">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="fas fa-gift text-green-600"></i>
+                            <p class="text-xs font-bold text-green-800 uppercase tracking-widest">
+                                Teste gratuito de 30 dias
+                            </p>
+                        </div>
+                        <p class="text-[11px] text-green-700 leading-relaxed">
+                            Teste na prática, sem risco. Ideal para começar e validar resultados no seu próprio negócio.
+                            (Exclusivo Plano Start)
+                        </p>
+                    </div>
+
+                    <a :href="getWhatsAppLink('start')"
+                        class="block text-center py-5 rounded-2xl border-2 border-slate-900 text-slate-900 font-black hover:bg-slate-900 hover:text-white transition uppercase tracking-widest text-sm shadow-md">
+                        Testar Gratuitamente
+                    </a>
+                </div>
+
+                <!-- PLANO PRO -->
+                <div
+                    class="relative bg-white rounded-[2.5rem] p-10 shadow-2xl border-4 border-indigo-500 transition-all hover:scale-[1.02] transform lg:translate-y-[-10px] flex flex-col">
+                    <div
+                        class="absolute -top-5 left-1/2 -translate-x-1/2 mag-gradient text-white text-[10px] font-black py-2 px-6 rounded-full uppercase tracking-widest shadow-lg">
+                        Foco Total em Vendas
+                    </div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <i class="fas fa-square text-purple-600 text-lg"></i>
+                        <h4 class="text-lg font-black mag-text-gradient uppercase tracking-tighter">PLANO PRO</h4>
+                    </div>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">Comunicação Estratégica
+                    </p>
+
+                    <div class="flex flex-col mb-4">
+                        <div class="flex items-baseline">
+                            <span class="text-4xl font-black text-slate-900"
+                                x-text="billing === 'mensal' ? 'R$ 299' : 'R$ 249'"></span>
+                            <span class="text-slate-400 font-bold ml-2">/ mês</span>
+                        </div>
+                        <p x-show="billing === 'semestral'" x-cloak
+                            class="text-[11px] font-bold text-green-600 uppercase mt-1">
+                            <i class="fas fa-tags mr-1"></i> Preço exclusivo do plano semestral
+                        </p>
+                    </div>
+
+                    <p class="text-[10px] font-bold text-indigo-500 uppercase tracking-widest mb-4 italic">Valor por TV
+                        / dispositivo</p>
+                    <p class="text-xs bg-indigo-50 text-indigo-800 p-2 rounded-lg font-semibold inline-block mb-6"><i
+                            class="fas fa-check mr-1"></i> Player MagPlay incluso em comodato</p>
+
+                    <p class="text-sm text-slate-600 mb-8 font-medium">Para negócios que querem usar a TV como uma
+                        ferramenta ativa de vendas e campanhas.</p>
+
+                    <div class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4 border-b pb-2">Tudo do
+                        Plano Start, mais:</div>
+
+                    <ul class="space-y-4 mb-10 flex-grow">
+                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                            <i class="fas fa-plus-circle text-indigo-500 mt-1 mr-3"></i>
+                            Até 10 conteúdos ativos na programação
+                        </li>
+                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                            <i class="fas fa-clock text-indigo-500 mt-1 mr-3"></i>
+                            Até 15 segundos por conteúdo
+                        </li>
+                        <li class="flex items-start text-sm font-bold text-slate-800 leading-tight">
+                            <i class="fas fa-star text-yellow-400 mt-1 mr-3"></i>
+                            <div>
+                                2 conteúdos promocionais exclusivos/mês
+                                <span class="block text-[10px] font-normal text-slate-500 mt-1">(campanhas, datas
+                                    especiais, ações de vendas)</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            Promoções rotativas e maior variedade visual
+                        </li>
+                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            Mensagens automáticas de contexto (dia, data)
+                        </li>
+                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            Comunicação mais dinâmica e viva no ambiente
+                        </li>
+                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                            <i class="fas fa-chart-line text-green-500 mt-1 mr-3"></i>
+                            Otimização mensal com foco em conversão
+                        </li>
+                    </ul>
+
+                    <div class="bg-slate-900 p-5 rounded-2xl mb-8 border border-white/5">
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="fas fa-lock text-indigo-400"></i>
+                            <h5 class="text-[10px] font-black text-indigo-400 uppercase tracking-widest">Condição
+                                Contratual</h5>
+                        </div>
+                        <p class="text-xs text-white/80 leading-relaxed font-medium">Contrato mínimo de 6 meses. Não
+                            possui teste de 30 dias.</p>
+                        <p class="text-[10px] text-slate-400 mt-2 italic">Ideal para quem quer vender mais, destacar
+                            campanhas e ter uma comunicação estratégica.</p>
+                    </div>
+
+                    <a :href="getWhatsAppLink('pro')"
+                        class="block text-center py-5 rounded-2xl mag-gradient text-white font-black shadow-xl shadow-indigo-500/30 hover:opacity-90 transition uppercase tracking-widest text-sm">
+                        Quero o Plano Pro
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLAREZA SOBRE A GRADE (ATUALIZADA) -->
+    <section class="py-24 bg-white border-y border-slate-100">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h3 class="text-3xl font-black mb-4 uppercase tracking-tighter">Entenda como funciona sua programação
+                </h3>
+                <p class="text-slate-500 font-medium">Sua TV exibe um ciclo contínuo de conteúdos curtos para maximizar
+                    a retenção e as vendas.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-12">
+                <!-- Conteúdos Essenciais -->
+                <div class="bg-slate-50 p-8 rounded-[2rem] border border-slate-100 relative">
+                    <div
+                        class="w-14 h-14 rounded-2xl mag-gradient text-white flex items-center justify-center text-xl font-bold mb-6 shadow-lg shadow-indigo-200">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h5 class="font-extrabold text-slate-900 mb-4 uppercase text-sm tracking-wider">Conteúdos de Base
+                        (Grade)</h5>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        São as peças fixas que apresentam sua marca, seus serviços e produtos principais. No
+                        <strong>Plano Start</strong> você tem 5 espaços ativos, garantindo que o cliente saiba
+                        exatamente o que você oferece.
+                    </p>
+                    <ul class="text-[11px] text-slate-400 font-bold uppercase space-y-2">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i> Vitrine de Serviços</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i> Institucional da Marca</li>
+                    </ul>
+                </div>
+
+                <!-- O diferencial Pro -->
+                <div
+                    class="bg-indigo-50 p-8 rounded-[2rem] border border-indigo-100 relative ring-2 ring-indigo-500/20">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-xl font-bold mb-6 shadow-lg shadow-indigo-200">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h5 class="font-extrabold text-indigo-900 mb-4 uppercase text-sm tracking-wider">Peças Promocionais
+                        (Pro)</h5>
+                    <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                        Exclusivo do <strong>Plano Pro</strong>. São artes criadas do zero para datas sazonais ou
+                        ofertas relâmpago. Elas entram na grade para criar urgência e impulsionar vendas imediatas no
+                        ponto físico.
+                    </p>
+                    <ul class="text-[11px] text-indigo-600 font-bold uppercase space-y-2">
+                        <li><i class="fas fa-star text-yellow-500 mr-2"></i> Campanhas Exclusivas</li>
+                        <li><i class="fas fa-star text-yellow-500 mr-2"></i> Ofertas do Mês</li>
+                    </ul>
+                </div>
+
+                <!-- A Experiência -->
+                <div class="bg-slate-900 p-8 rounded-[2rem] text-white relative">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-white/10 text-indigo-400 flex items-center justify-center text-xl font-bold mb-6">
+                        <i class="fas fa-sync"></i>
+                    </div>
+                    <h5 class="font-extrabold text-white mb-4 uppercase text-sm tracking-wider">Ciclo de Atenção</h5>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        Os conteúdos de 15 segundos se revezam sem parar. Entre eles, inserimos informações úteis (hora
+                        e clima) para que o cliente tenha um motivo extra para olhar para a TV e consumir sua marca.
+                    </p>
+                    <ul class="text-[11px] text-slate-500 font-bold uppercase space-y-2">
+                        <li><i class="fas fa-clock text-indigo-400 mr-2"></i> Revezamento Contínuo</li>
+                        <li><i class="fas fa-cloud-sun text-indigo-400 mr-2"></i> Informação Útil</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div
+                class="mt-16 bg-white shadow-xl shadow-slate-200/50 p-8 rounded-3xl border border-slate-100 text-center max-w-4xl mx-auto">
+                <p class="text-base font-semibold text-slate-800 italic leading-relaxed">
+                    "O segredo não é apenas ter uma TV ligada, mas ter uma <span
+                        class="mag-text-gradient font-black uppercase">Grade Estratégica</span> que informa enquanto
+                    vende, sem ser cansativa."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFERTA PILOTO -->
+    <section class="py-24 bg-orange-50 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h2 class="text-2xl md:text-3xl font-black text-orange-600 mb-6 uppercase tracking-tighter italic">🟠 OFERTA
+                PILOTO — RISCO ZERO (APENAS PLANO START)</h2>
+            <p class="text-xl md:text-3xl font-extrabold text-slate-900 mb-6 tracking-tight">Teste por 30 dias.</p>
+            <p class="text-lg text-slate-700 mb-12 max-w-2xl mx-auto font-medium">
+                Se não fizer sentido, cancelamento sem custo ou burocracia.<br>
+                <span class="text-sm opacity-80">Instalação gratuita, configuração inicial e primeiro pack de artes
+                    inclusos.</span>
+            </p>
+            <div class="mb-12">
+                <p class="text-2xl font-black mag-text-gradient uppercase italic tracking-tighter">O RISCO É NOSSO.</p>
+            </div>
+            <a :href="getWhatsAppLink('start')"
+                class="inline-block mag-gradient text-white text-lg font-black py-6 px-16 rounded-[2rem] shadow-2xl transition-all transform hover:scale-105 active:scale-95 shadow-indigo-500/30 uppercase tracking-widest">
+                Testar agora!
+            </a>
+        </div>
+        <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-orange-200 rounded-full opacity-30 blur-3xl"></div>
+    </section>
+
+    <!-- INFORMAÇÕES IMPORTANTES -->
+    <section class="py-16 bg-slate-900 text-white border-t border-white/5">
+        <div class="max-w-6xl mx-auto px-4">
+            <h4 class="text-center text-[10px] font-black tracking-[0.4em] opacity-40 mb-12 uppercase">Informações
+                Importantes</h4>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-tv text-indigo-400 text-2xl"></i>
+                    <p class="text-[11px] font-bold uppercase tracking-wider leading-snug">Valor calculado por tela
+                        instalada</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-search-dollar text-indigo-400 text-2xl"></i>
+                    <p class="text-[11px] font-bold uppercase tracking-wider leading-snug">Sem taxas ocultas ou
+                        surpresas</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-pencil-ruler text-indigo-400 text-2xl"></i>
+                    <p class="text-[11px] font-bold uppercase tracking-wider leading-snug">Sem necessidade de designer
+                    </p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-hand-holding-heart text-indigo-400 text-2xl"></i>
+                    <p class="text-[11px] font-bold uppercase tracking-wider leading-snug">Equipamento em comodato (sem
+                        custo)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-24 bg-slate-50">
+        <div class="max-w-3xl mx-auto px-4">
+            <h2
+                class="text-center text-3xl font-extrabold mb-16 italic underline decoration-indigo-500 decoration-4 underline-offset-8 uppercase tracking-widest">
+                Dúvidas Frequentes</h2>
+            <div class="space-y-4">
+                <details class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <summary
+                        class="flex justify-between items-center p-6 cursor-pointer font-extrabold text-slate-900 group-open:bg-indigo-50 transition">
+                        Preciso criar o conteúdo?
+                        <i class="fas fa-chevron-down group-open:rotate-180 transition text-indigo-500"></i>
+                    </summary>
+                    <div class="p-6 text-slate-600 text-sm leading-relaxed border-t border-slate-100">
+                        Absolutamente não. Nossa equipe de design cria tudo baseado na sua marca e ofertas de forma
+                        profissional.
+                    </div>
+                </details>
+                <details class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <summary
+                        class="flex justify-between items-center p-6 cursor-pointer font-extrabold text-slate-900 group-open:bg-indigo-50 transition">
+                        Como funciona o comodato?
+                        <i class="fas fa-chevron-down group-open:rotate-180 transition text-indigo-500"></i>
+                    </summary>
+                    <div class="p-6 text-slate-600 text-sm leading-relaxed border-t border-slate-100">
+                        Nós fornecemos o player necessário para rodar o conteúdo sem custo de compra inicial. O
+                        equipamento fica sob sua responsabilidade enquanto durar a assinatura.
+                    </div>
+                </details>
+                <details class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <summary
+                        class="flex justify-between items-center p-6 cursor-pointer font-extrabold text-slate-900 group-open:bg-indigo-50 transition">
+                        Preciso comprar uma TV nova?
+                        <i class="fas fa-chevron-down group-open:rotate-180 transition text-indigo-500"></i>
+                    </summary>
+                    <div class="p-6 text-slate-600 text-sm leading-relaxed border-t border-slate-100">
+                        Não. Qualquer TV com entrada HDMI funciona perfeitamente com o nosso player MagPlay.
+                    </div>
+                </details>
+                <details class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <summary
+                        class="flex justify-between items-center p-6 cursor-pointer font-extrabold text-slate-900 group-open:bg-indigo-50 transition">
+                        Como atualizo as promoções?
+                        <i class="fas fa-chevron-down group-open:rotate-180 transition text-indigo-500"></i>
+                    </summary>
+                    <div class="p-6 text-slate-600 text-sm leading-relaxed border-t border-slate-100">
+                        Basta nos enviar uma mensagem no WhatsApp. Nossa equipe atualiza o conteúdo remotamente no seu
+                        player de forma rápida.
+                    </div>
+                </details>
+                <details class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <summary
+                        class="flex justify-between items-center p-6 cursor-pointer font-extrabold text-slate-900 group-open:bg-indigo-50 transition">
+                        Tem contrato de fidelidade?
+                        <i class="fas fa-chevron-down group-open:rotate-180 transition text-indigo-500"></i>
+                    </summary>
+                    <div class="p-6 text-slate-600 text-sm leading-relaxed border-t border-slate-100">
+                        Não trabalhamos com multas de fidelidade. Você continua com o serviço porque ele traz resultados
+                        para o seu negócio.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <footer class="py-24 mag-gradient text-white text-center">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-4xl md:text-6xl font-extrabold mb-8 leading-tight tracking-tighter">Sua TV
+                trabalhando pela sua marca.</h2>
+            <p class="text-xl mb-12 opacity-80 font-medium italic">📍 Atendemos Santa Maria-DF e toda região
+                administrativa.</p>
+            <a :href="getSaibaMaisLink()"
+                class="inline-block bg-white text-indigo-700 text-xl font-black py-6 px-12 rounded-[2rem] shadow-2xl transition-transform hover:scale-105 active:scale-95 uppercase tracking-widest">
+                FALAR COM UM ESPECIALISTA
+            </a>
+            <div class="mt-20 pt-10 border-t border-white/10 text-xs font-bold uppercase tracking-[0.2em] opacity-50">
+                &copy; 2026 Magmeta Soluções - Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão WhatsApp Flutuante -->
+    <a :href="getSaibaMaisLink()"
+        class="fixed bottom-8 right-8 z-[1000] bg-[#25D366] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform active:scale-90">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+</body>
+
+</html>
