@@ -1,6 +1,6 @@
 
 services:
-  ofertamagplay:
+  tvcorporativa:
     image: nginx:alpine
     volumes:
       - ./html:/usr/share/nginx/html:ro
@@ -10,13 +10,13 @@ services:
       - traefik.enable=true
 
       # Router
-      - traefik.http.routers.ofertamagplay.rule=Host(`ofertamagplay.magmeta.com.br`)
-      - traefik.http.routers.ofertamagplay.entrypoints=websecure
-      - traefik.http.routers.ofertamagplay.tls=true
-      - traefik.http.routers.ofertamagplay.tls.certresolver=leresolver
+      - traefik.http.routers.tvcorporativa.rule=Host(`tvcorporativa.magmeta.com.br`)
+      - traefik.http.routers.tvcorporativa.entrypoints=websecure
+      - traefik.http.routers.tvcorporativa.tls=true
+      - traefik.http.routers.tvcorporativa.tls.certresolver=leresolver
 
       # Service
-      - traefik.http.services.ofertamagplay.loadbalancer.server.port=80
+      - traefik.http.services.tvcorporativa.loadbalancer.server.port=80
 
 networks:
   traefik_proxy:
