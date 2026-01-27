@@ -41,10 +41,11 @@
     instaUrl: 'https://www.instagram.com/magplaytv',
     getWhatsAppLink(plano) {
         let msg = '';
+        let period = this.billing.toUpperCase();
         if (plano === 'start') {
-            msg = `Olá! Gostaria de contratar o Plano START (${this.billing}).`;
+            msg = `Olá! Gostaria de contratar o Plano START (${period}).`;
         } else {
-            msg = `Olá! Gostaria de contratar o Plano PRO (${this.billing}).`;
+            msg = `Olá! Gostaria de contratar o Plano PRO (${period}).`;
         }
         return `${this.baseUrl}?text=${encodeURIComponent(msg)}`;
     },
@@ -180,7 +181,7 @@
                 <div class="w-full md:w-1/2">
                     <h2 class="text-sm font-black tracking-[0.3em] text-indigo-600 mb-4">O QUE É A MAGPLAY</h2>
                     <h3
-                        class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6 italic underline decoration-indigo-500 decoration-4 underline-offset-8">
+                        class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6 italic decoration-indigo-500 decoration-4 underline-offset-8">
                         A TV do seu negócio vira uma ferramenta de vendas.
                     </h3>
                     <p class="text-lg text-slate-600 mb-8 leading-relaxed">
@@ -211,8 +212,8 @@
                         class="mag-gradient p-12 rounded-[3.5rem] text-center text-white shadow-2xl relative overflow-hidden">
                         <i class="fas fa-bolt absolute -top-10 -right-10 text-[12rem] opacity-10"></i>
                         <h4 class="text-2xl font-black mb-4 uppercase tracking-tighter">Zero dor de cabeça</h4>
-                        <p class="text-indigo-50 font-medium">Equipamento em comodato. Suporte técnico incluso. Criação
-                            profissional feita por nós.</p>
+                        <p class="text-indigo-50 font-medium">Instalamos nosso player na sua TV. Assim você só precisa
+                            ligar ela e automáticamente sua programação começa a rodar!</p>
                     </div>
                 </div>
             </div>
@@ -279,19 +280,25 @@
                         desatualizada.</span>
                 </p>
 
-                <!-- Alternador Mensal/Semestral -->
+                <!-- Alternador de Faturamento -->
                 <div class="inline-flex items-center bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200">
                     <button @click="billing = 'mensal'"
                         :class="billing === 'mensal' ? 'bg-slate-900 text-white shadow-lg' : 'text-slate-500 hover:bg-slate-50'"
-                        class="px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all">
+                        class="px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all">
                         Mensal
                     </button>
                     <button @click="billing = 'semestral'"
                         :class="billing === 'semestral' ? 'bg-slate-900 text-white shadow-lg' : 'text-slate-500 hover:bg-slate-50'"
-                        class="px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all flex items-center">
+                        class="px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all">
                         Semestral
-                        <span class="ml-2 bg-green-100 text-green-700 text-[9px] px-2 py-0.5 rounded-full">-17%
-                            OFF</span>
+                        <span class="ml-1 bg-green-100 text-green-700 text-[8px] px-1.5 py-0.5 rounded-full">OFF</span>
+                    </button>
+                    <button @click="billing = 'anual'"
+                        :class="billing === 'anual' ? 'bg-slate-900 text-white shadow-lg' : 'text-slate-500 hover:bg-slate-50'"
+                        class="px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all">
+                        Anual
+                        <span class="ml-1 bg-indigo-100 text-indigo-700 text-[8px] px-1.5 py-0.5 rounded-full">MELHOR
+                            VALOR</span>
                     </button>
                 </div>
             </div>
@@ -304,18 +311,17 @@
                         <i class="fas fa-square text-yellow-400 text-lg"></i>
                         <h4 class="text-lg font-black text-slate-900 uppercase tracking-tighter">PLANO START</h4>
                     </div>
-                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">Programação Essencial
-                        para Valorizar sua Marca</p>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">Programação Essencial</p>
 
                     <div class="flex flex-col mb-4">
                         <div class="flex items-baseline">
                             <span class="text-4xl font-black text-slate-900"
-                                x-text="billing === 'mensal' ? 'R$ 199' : 'R$ 169'"></span>
+                                x-text="billing === 'mensal' ? 'R$ 219' : (billing === 'semestral' ? 'R$ 199' : 'R$ 179')"></span>
                             <span class="text-slate-400 font-bold ml-2">/ mês</span>
                         </div>
-                        <p x-show="billing === 'semestral'" x-cloak
+                        <p x-show="billing !== 'mensal'" x-cloak
                             class="text-[11px] font-bold text-green-600 uppercase mt-1">
-                            <i class="fas fa-tags mr-1"></i> Preço exclusivo do plano semestral
+                            <i class="fas fa-tags mr-1"></i> Economia garantida no plano <span x-text="billing"></span>
                         </p>
                     </div>
 
@@ -325,7 +331,7 @@
                             class="fas fa-check mr-1"></i> Player MagPlay incluso em comodato</p>
 
                     <p class="text-sm text-slate-600 mb-8 font-medium">Ideal para quem quer começar com uma comunicação
-                        profissional, clara e eficiente dentro do próprio espaço.</p>
+                        profissional e clara no seu espaço.</p>
 
                     <div class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4 border-b pb-2">O que
                         está incluso:</div>
@@ -369,21 +375,7 @@
                             <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
                             Barra fixa com hora, clima e identidade
                         </li>
-                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
-                            <i class="fas fa-star text-yellow-400 mt-1 mr-3"></i>
-                            Nós cuidamos de tudo: criação, organização e funcionamento
-                        </li>
                     </ul>
-
-                    <div class="bg-slate-100 p-5 rounded-2xl mb-8 border border-slate-200">
-                        <div class="flex items-center gap-2 mb-1">
-                            <i class="fas fa-info-circle text-slate-400"></i>
-                            <h5 class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Informação
-                                Contratual</h5>
-                        </div>
-                        <p class="text-xs text-slate-600 leading-relaxed font-medium">Renovação simples. Sem taxas de
-                            instalação ocultas.</p>
-                    </div>
 
                     <a :href="getWhatsAppLink('start')"
                         class="block text-center py-5 rounded-2xl border-2 border-slate-900 text-slate-900 font-black hover:bg-slate-900 hover:text-white transition uppercase tracking-widest text-sm shadow-md">
@@ -408,12 +400,12 @@
                     <div class="flex flex-col mb-4">
                         <div class="flex items-baseline">
                             <span class="text-4xl font-black text-slate-900"
-                                x-text="billing === 'mensal' ? 'R$ 299' : 'R$ 249'"></span>
+                                x-text="billing === 'mensal' ? 'R$ 329' : (billing === 'semestral' ? 'R$ 299' : 'R$ 269')"></span>
                             <span class="text-slate-400 font-bold ml-2">/ mês</span>
                         </div>
-                        <p x-show="billing === 'semestral'" x-cloak
+                        <p x-show="billing !== 'mensal'" x-cloak
                             class="text-[11px] font-bold text-green-600 uppercase mt-1">
-                            <i class="fas fa-tags mr-1"></i> Preço exclusivo do plano semestral
+                            <i class="fas fa-tags mr-1"></i> Melhor custo-benefício no <span x-text="billing"></span>
                         </p>
                     </div>
 
@@ -423,7 +415,7 @@
                             class="fas fa-check mr-1"></i> Player MagPlay incluso em comodato</p>
 
                     <p class="text-sm text-slate-600 mb-8 font-medium">Para negócios que querem usar a TV como uma
-                        ferramenta ativa de vendas e campanhas.</p>
+                        ferramenta ativa de vendas.</p>
 
                     <div class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4 border-b pb-2">Tudo do
                         Plano Start, mais:</div>
@@ -462,17 +454,6 @@
                             Otimização mensal com foco em conversão
                         </li>
                     </ul>
-
-                    <div class="bg-slate-900 p-5 rounded-2xl mb-8 border border-white/5">
-                        <div class="flex items-center gap-2 mb-1">
-                            <i class="fas fa-lock text-indigo-400"></i>
-                            <h5 class="text-[10px] font-black text-indigo-400 uppercase tracking-widest">Condição
-                                Contratual</h5>
-                        </div>
-                        <p class="text-xs text-white/80 leading-relaxed font-medium">Contrato mínimo de 6 meses.</p>
-                        <p class="text-[10px] text-slate-400 mt-2 italic">Ideal para quem quer vender mais e ter uma
-                            comunicação estratégica.</p>
-                    </div>
 
                     <a :href="getWhatsAppLink('pro')"
                         class="block text-center py-5 rounded-2xl mag-gradient text-white font-black shadow-xl shadow-indigo-500/30 hover:opacity-90 transition uppercase tracking-widest text-sm">
@@ -551,9 +532,8 @@
                     <h5 class="font-extrabold text-indigo-900 mb-4 uppercase text-sm tracking-wider">Peças Promocionais
                         (Pro)</h5>
                     <p class="text-sm text-slate-700 leading-relaxed mb-4">
-                        Exclusivo do <strong>Plano Pro</strong>. São artes criadas do zero para datas sazonais ou
-                        ofertas relâmpago. Elas entram na grade para criar urgência e impulsionar vendas imediatas no
-                        ponto físico.
+                        Exclusivo do <strong>Plano Pro</strong>. São artes criadas para campanhas sazonais ou
+                        ofertas relâmpago para impulsionar vendas imediatas.
                     </p>
                     <ul class="text-[11px] text-indigo-600 font-bold uppercase space-y-2">
                         <li><i class="fas fa-star text-yellow-500 mr-2"></i> Campanhas Exclusivas</li>
@@ -568,8 +548,8 @@
                     </div>
                     <h5 class="font-extrabold text-white mb-4 uppercase text-sm tracking-wider">Ciclo de Atenção</h5>
                     <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                        Os conteúdos de 15 segundos se revezam sem parar. Entre eles, inserimos informações úteis (hora
-                        e clima) para que o cliente tenha um motivo extra para olhar para a TV e consumir sua marca.
+                        Os conteúdos se revezam sem parar. Inserimos informações úteis como hora e clima para atrair o
+                        olhar do cliente.
                     </p>
                     <ul class="text-[11px] text-slate-500 font-bold uppercase space-y-2">
                         <li><i class="fas fa-clock text-indigo-400 mr-2"></i> Revezamento Contínuo</li>
@@ -603,8 +583,7 @@
                         <i class="fas fa-chevron-down group-open:rotate-180 transition text-indigo-500"></i>
                     </summary>
                     <div class="p-6 text-slate-600 text-sm leading-relaxed border-t border-slate-100">
-                        Absolutamente não. Nossa equipe de design cria tudo baseado na sua marca e ofertas de forma
-                        profissional.
+                        Não. Nossa equipe de design cria tudo baseado na sua marca.
                     </div>
                 </details>
                 <details class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
@@ -648,8 +627,7 @@
         <div class="max-w-4xl mx-auto px-4">
             <h2 class="text-4xl md:text-6xl font-extrabold mb-8 leading-tight uppercase tracking-tighter">Sua TV
                 trabalhando pela sua marca.</h2>
-            <p class="text-xl mb-6 opacity-80 font-medium italic">📍 Atendemos Santa Maria-DF e toda região
-                administrativa.</p>
+            <p class="text-xl mb-6 opacity-80 font-medium italic">📍 Atendemos Santa Maria-DF e região.</p>
 
             <div class="flex justify-center space-x-6 mb-12">
                 <a :href="instaUrl" target="_blank"
