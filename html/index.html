@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MagPlay - TV Corporativa Profissional em Santa Maria-DF</title>
+    <title>MagPlay - TV Corporativa Profissional em Brasília-DF</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
@@ -31,6 +31,11 @@
 
         [x-cloak] {
             display: none !important;
+        }
+
+        .text-neon-mag {
+            color: #8e5bd0;
+            text-shadow: 0 0 10px rgba(80, 34, 197, 0.3);
         }
     </style>
 </head>
@@ -119,12 +124,12 @@
         <div class="max-w-7xl mx-auto px-4 relative z-10">
             <div class="grid lg:grid-cols-2 gap-12 items-center">
                 <div class="text-center lg:text-left">
-                    <div
+                    <!-- <div
                         class="inline-flex items-center space-x-2 bg-white/10 border border-white/20 px-4 py-2 rounded-full mb-8">
                         <i class="fas fa-map-marker-alt text-indigo-400"></i>
-                        <span class="text-white text-xs font-bold uppercase tracking-widest">Santa Maria-DF e
+                        <span class="text-white text-xs font-bold uppercase tracking-widest">Brasília-DF e
                             região</span>
-                    </div>
+                    </div> -->
                     <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-tight">
                         Transforme a TV do seu negócio em um <span class="mag-text-gradient">canal profissional</span>
                     </h1>
@@ -150,10 +155,46 @@
                 </div>
 
                 <!-- CARROSSEL DE GIFS -->
-                <div class="relative" x-data="{ active: 0 }"
-                    x-init="setInterval(() => { active = active === 0 ? 1 : 0 }, 5000)">
-                    <div class="mag-gradient p-1 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
+                <div class="relative" x-data="{
+                    active: 0,
+                    slides: [
+                        './barber3.gif',
+                        './treinoss.gif',
+                        './mercados.gif',
+                        './barber1.gif'
+                    ]
+                }" x-init="setInterval(() => {
+                    active = (active + 1) % slides.length
+                }, 5000)">
+
+                    <div class="p-1 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
                         <div class="bg-slate-900 rounded-[2.3rem] overflow-hidden aspect-video relative">
+
+                            <template x-for="(slide, index) in slides" :key="index">
+                                <div class="absolute inset-0 transition-opacity duration-1000"
+                                    :class="active === index ? 'opacity-100 z-10' : 'opacity-0 z-0'">
+                                    <img :src="slide" class="w-full h-full object-cover">
+                                </div>
+                            </template>
+
+                            <div
+                                class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 bg-black/60 backdrop-blur-md px-4 py-1 rounded-full border border-white/10">
+                                <p class="text-[10px] text-white font-bold tracking-[0.2em] uppercase">
+                                    Exemplos Reais
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!-- <div class="relative" x-data="{ active: 0 }"
+                    x-init="setInterval(() => { active = active === 0 ? 1 : 0 }, 5000)">
+                    <div class=" p-1 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
+                        <div class="bg-slate-900 rounded-[2.3rem] overflow-hidden aspect-video relative">
+                            <div class="absolute inset-0 transition-opacity duration-1000"
+                                :class="active === 1 ? 'opacity-100 z-10' : 'opacity-0 z-0'">
+                                <img src="./barber.gif" alt="Exemplo Mercado" class="w-full h-full object-cover">
+                            </div>
                             <div class="absolute inset-0 transition-opacity duration-1000"
                                 :class="active === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'">
                                 <img src="./treinoss.gif" alt="Exemplo Academia" class="w-full h-full object-cover">
@@ -162,6 +203,10 @@
                                 :class="active === 1 ? 'opacity-100 z-10' : 'opacity-0 z-0'">
                                 <img src="./mercados.gif" alt="Exemplo Mercado" class="w-full h-full object-cover">
                             </div>
+                            <div class="absolute inset-0 transition-opacity duration-1000"
+                                :class="active === 1 ? 'opacity-100 z-10' : 'opacity-0 z-0'">
+                                <img src="./barber1.gif" alt="Exemplo Mercado" class="w-full h-full object-cover">
+                            </div>
                             <div
                                 class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 bg-black/60 backdrop-blur-md px-4 py-1 rounded-full border border-white/10">
                                 <p class="text-[10px] text-white font-bold tracking-[0.2em] uppercase">Exemplos Reais
@@ -169,7 +214,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> -->
             </div>
         </div>
     </header>
@@ -265,23 +310,110 @@
         </div>
     </section>
 
-    <!-- PLANOS -->
+    <!-- TVs -->
+    <!-- <section id="planos" class="pt-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                <div class="relative" x-data="{ active: 0 }"
+                    x-init="setInterval(() => { active = active === 0 ? 1 : 0 }, 5000)">
+                    <div class="p-1 rounded-[.5rem] shadow-2xl relative overflow-hidden">
+                        <div class="bg-slate-900 rounded-[.3rem] overflow-hidden aspect-video relative">
+                            <div class="absolute inset-0 transition-opacity duration-1000"
+                                :class="active === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'">
+                                <img src="./treinoss.gif" alt="Exemplo Academia" class="w-full h-full object-cover">
+                            </div>
+                            <div class="absolute inset-0 transition-opacity duration-1000"
+                                :class="active === 1 ? 'opacity-100 z-10' : 'opacity-0 z-0'">
+                                <img src="./mercados.gif" alt="Exemplo Mercado" class="w-full h-full object-cover">
+                            </div>
+                            <div
+                                class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 bg-black/60 backdrop-blur-md px-4 py-1 rounded-full border border-white/10">
+                                <p class="text-[10px] text-white font-bold tracking-[0.2em] uppercase">Exemplos Reais
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative" x-data="{ active: 0 }"
+                    x-init="setInterval(() => { active = active === 0 ? 1 : 0 }, 5000)">
+                    <div class="p-1 rounded-[.5rem] shadow-2xl relative overflow-hidden">
+                        <div class="bg-slate-900 rounded-[.3rem] overflow-hidden aspect-video relative">
+                            <div class="absolute inset-0 transition-opacity duration-1000"
+                                :class="active === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'">
+                                <img src="./treinoss.gif" alt="Exemplo Academia" class="w-full h-full object-cover">
+                            </div>
+                            <div class="absolute inset-0 transition-opacity duration-1000"
+                                :class="active === 1 ? 'opacity-100 z-10' : 'opacity-0 z-0'">
+                                <img src="./mercados.gif" alt="Exemplo Mercado" class="w-full h-full object-cover">
+                            </div>
+                            <div
+                                class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 bg-black/60 backdrop-blur-md px-4 py-1 rounded-full border border-white/10">
+                                <p class="text-[10px] text-white font-bold tracking-[0.2em] uppercase">Exemplos Reais
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative" x-data="{ active: 0 }"
+                    x-init="setInterval(() => { active = active === 0 ? 1 : 0 }, 5000)">
+                    <div class="p-1 rounded-[.5rem] shadow-2xl relative overflow-hidden">
+                        <div class="bg-slate-900 rounded-[.3rem] overflow-hidden aspect-video relative">
+                            <div class="absolute inset-0 transition-opacity duration-1000"
+                                :class="active === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'">
+                                <img src="./treinoss.gif" alt="Exemplo Academia" class="w-full h-full object-cover">
+                            </div>
+                            <div class="absolute inset-0 transition-opacity duration-1000"
+                                :class="active === 1 ? 'opacity-100 z-10' : 'opacity-0 z-0'">
+                                <img src="./mercados.gif" alt="Exemplo Mercado" class="w-full h-full object-cover">
+                            </div>
+                            <div
+                                class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 bg-black/60 backdrop-blur-md px-4 py-1 rounded-full border border-white/10">
+                                <p class="text-[10px] text-white font-bold tracking-[0.2em] uppercase">Exemplos Reais
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative" x-data="{ active: 0 }"
+                    x-init="setInterval(() => { active = active === 0 ? 1 : 0 }, 5000)">
+                    <div class="p-1 rounded-[.5rem] shadow-2xl relative overflow-hidden">
+                        <div class="bg-slate-900 rounded-[.3rem] overflow-hidden aspect-video relative">
+                            <div class="absolute inset-0 transition-opacity duration-1000"
+                                :class="active === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'">
+                                <img src="./treinoss.gif" alt="Exemplo Academia" class="w-full h-full object-cover">
+                            </div>
+                            <div class="absolute inset-0 transition-opacity duration-1000"
+                                :class="active === 1 ? 'opacity-100 z-10' : 'opacity-0 z-0'">
+                                <img src="./mercados.gif" alt="Exemplo Mercado" class="w-full h-full object-cover">
+                            </div>
+                            <div
+                                class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 bg-black/60 backdrop-blur-md px-4 py-1 rounded-full border border-white/10">
+                                <p class="text-[10px] text-white font-bold tracking-[0.2em] uppercase">Exemplos Reais
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
     <section id="planos" class="py-24 bg-slate-50">
         <div class="max-w-6xl mx-auto px-4">
             <div class="text-center mb-12">
-                <h2 class="text-sm font-black text-indigo-600 tracking-widest mb-3 uppercase">MAGPLAY TV CORPORATIVA
+                <!-- <h2 class="text-sm font-black text-indigo-600 tracking-widest mb-3 uppercase">MAGPLAY TV CORPORATIVA -->
                 </h2>
                 <h3 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4 leading-tight">
                     Comunicação profissional para sua TV vender mais, todos os dias.
                 </h3>
                 <p class="text-lg text-slate-600 max-w-3xl mx-auto mb-8">
-                    Conteúdos curtos, objetivos e pensados para manter a atenção do cliente no ambiente físico.<br>
+                    <!-- Conteúdos curtos, objetivos e pensados para manter a atenção do cliente no ambiente físico.<br> -->
                     <span class="font-bold text-indigo-600">Nós cuidamos de tudo para sua TV nunca ficar parada ou
                         desatualizada.</span>
                 </p>
 
                 <!-- Alternador de Faturamento -->
-                <div class="inline-flex items-center bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200">
+                <!-- <div class="inline-flex items-center bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200">
                     <button @click="billing = 'semestral'"
                         :class="billing === 'semestral' ? 'bg-slate-900 text-white shadow-lg' : 'text-slate-500 hover:bg-slate-50'"
                         class="px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all">
@@ -294,24 +426,50 @@
                         <span class="ml-1 bg-indigo-100 text-indigo-700 text-[8px] px-1.5 py-0.5 rounded-full">MELHOR
                             VALOR</span>
                     </button>
-                </div>
+                </div> -->
             </div>
 
-            <div class="grid md:grid-cols-2 gap-8 items-stretch">
-                <!-- PLANO START -->
+            <div class="grid md:grid-cols-3 gap-4 items-stretch">
+                <!-- PLANO BÁSICO -->
+
+                <!-- Plano Light
+
+                R$ 149 no primeiro mês
+                Depois R$ 189/mês
+
+                Para quem quer começar de forma simples e profissional.
+
+                Ideal para deixar claro:
+
+                O que você vende
+
+                Quanto custa
+
+                Qual é sua principal oferta
+
+                Inclui:
+                • Até 3 conteúdos animados de até 15s
+                • Divulgação de serviços, produtos ou promoções
+                • Programação organizada por nós
+                • 1 atualização mensal
+
+                Perfeito para:
+                Negócios que querem presença profissional na TV sem complexidade. -->
                 <div
                     class="bg-white rounded-[2.5rem] p-10 shadow-xl border border-slate-200 transition-all hover:scale-[1.02] flex flex-col ">
                     <div class="flex items-center gap-2 mb-2">
-                        <i class="fas fa-square text-yellow-400 text-lg"></i>
-                        <h4 class="text-lg font-black text-slate-900 uppercase tracking-tighter">PLANO START</h4>
+                        <i class="fas fa-seedling text-green-500 text-lg"></i>
+                        <h4 class="text-lg font-black text-slate-900 uppercase tracking-tighter">BÁSICO</h4>
                     </div>
-                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">Programação Essencial</p>
+                    <!-- <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">Programação Essencial</p> -->
 
                     <div class="flex flex-col mb-4">
-                        <div class="flex items-baseline">
-                            <span class="text-4xl font-black text-slate-900"
-                                x-text="billing === 'semestral' ? 'R$ 219' : 'R$ 199'"></span>
-                            <span class="text-slate-400 font-bold ml-2">/ mês</span>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-4xl font-black text-neon-mag">R$</span>
+                            <span class="text-6xl font-black text-neon-mag"
+                                x-text="billing === 'semestral' ? '159' : '139'"></span>
+                            <span class="text-sm opacity-60">/MÊS</span>
+                            <!-- <span class="text-slate-400 font-bold ml-2">/ mês</span> -->
                         </div>
                         <p x-show="billing === 'anual'" x-cloak
                             class="text-[11px] font-bold text-green-600 uppercase mt-1">
@@ -319,47 +477,42 @@
                         </p>
                     </div>
 
-                    <p class="text-[10px] font-bold text-indigo-500 uppercase tracking-widest mb-4 italic">Valor por TV
-                        / dispositivo</p>
-                    <p class="text-xs bg-indigo-50 text-indigo-800 p-2 rounded-lg font-semibold inline-block mb-6"><i
-                            class="fas fa-check mr-1"></i> Player MagPlay incluso em comodato</p>
+                    <!-- <p class="text-[10px] font-bold text-indigo-500 uppercase tracking-widest mb-4 italic">Valor por TV
+                        / dispositivo</p> -->
 
-                    <p class="text-sm text-slate-600 mb-8 font-medium">Ideal para quem quer começar com uma comunicação
-                        profissional e clara no seu espaço.</p>
+                    <!-- <p class="text-sm text-slate-600 mb-6 font-medium">Ideal para quem quer começar de forma simples e
+                        profissional.</p> -->
 
-                    <div class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4 border-b pb-2">O que
-                        está incluso:</div>
+                    <p class="text-xs bg-indigo-50 text-indigo-800 p-2 rounded-lg font-semibold inline-block mb-4">
+                        Ideal para quem quer começar de forma objetiva e
+                        profissional.
+                    </p>
 
                     <ul class="space-y-4 mb-10 flex-grow">
                         <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
                             <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
-                            5 conteúdos ativos na programação
-                        </li>
-                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
-                            <i class="fas fa-clock text-green-500 mt-1 mr-3"></i>
-                            <span>Até 15 segundos por conteúdo <br><span
-                                    class="text-[10px] text-slate-400 font-normal">(tempo ideal para manter a
-                                    atenção)</span></span>
+                            Até 4 propagandas ativas na programação
                         </li>
                         <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
                             <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
-                            <div>
-                                Conteúdos livres para uso como preferir:
-                                <ul class="list-disc ml-4 mt-1 text-xs text-slate-500 space-y-1 font-normal">
-                                    <li>Apresentação da marca</li>
-                                    <li>Serviços e valores</li>
-                                    <li>Produtos e destaques</li>
-                                    <li>Chamadas para ação (CTAs)</li>
-                                </ul>
-                            </div>
+                            Templates animados padrão MagPlay, com a sua identidade visual (marca, cores, fonte, fotos e
+                            vídeos)
                         </li>
                         <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
                             <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
-                            Templates padrão MagPlay, já validados
+                            Escolha exatamente o que deseja apresentar
                         </li>
-                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                        <!-- <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
                             <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
-                            Motion design incluso
+                            Altere valores e informações sempre que precisar
+                        </li> -->
+                        <!-- <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            Troque conteúdos da
+                        </li> -->
+                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                            <i class="fas fa-star text-yellow-400 mt-1 mr-3"></i>
+                            Nós cuidamos de tudo: criação, organização e funcionamento
                         </li>
                         <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
                             <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
@@ -367,25 +520,91 @@
                         </li>
                         <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
                             <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
-                            Barra fixa com hora, clima e identidade
+                            Barra fixa com data, hora e clima
+                        </li>
+                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            Player MagPlay incluso em comodato
+                        </li>
+                    </ul>
+
+                    <a target="_blank" :href="getWhatsAppLink('start')"
+                        class="block text-center py-5 rounded-2xl border-2 border-slate-900 text-slate-900 font-black hover:bg-slate-900 hover:text-white transition uppercase tracking-widest text-sm shadow-md">
+                        Quero o Plano Básico
+                    </a>
+                </div>
+
+                <!-- PLANO START -->
+                <div
+                    class="bg-white rounded-[2.5rem] p-10 shadow-xl border border-slate-200 transition-all hover:scale-[1.02] flex flex-col ">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i class="fas fa-bullhorn text-indigo-600 text-lg"></i>
+                        <h4 class="text-lg font-black text-slate-900 uppercase tracking-tighter">START</h4>
+                    </div>
+
+                    <div class="flex flex-col mb-4">
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-4xl font-black text-neon-mag">R$</span>
+                            <span class="text-6xl font-black text-neon-mag"
+                                x-text="billing === 'semestral' ? '219' : '199'"></span>
+                            <span class="text-sm opacity-60">/MÊS</span>
+                            <!-- <span class="text-slate-400 font-bold ml-2">/ mês</span> -->
+                        </div>
+
+                        <!-- <div class="flex items-baseline">
+                            <span class="text-4xl font-black text-slate-900"
+                                x-text="billing === 'semestral' ? 'R$ 219' : 'R$ 199'"></span>
+                            <span class="text-slate-400 font-bold ml-2">/ mês</span>
+                        </div> -->
+                        <p x-show="billing === 'anual'" x-cloak
+                            class="text-[11px] font-bold text-green-600 uppercase mt-1">
+                            <i class="fas fa-tags mr-1"></i> Economia garantida no plano ANUAL
+                        </p>
+                    </div>
+
+                    <!-- <p class="text-[10px] font-bold text-indigo-500 uppercase tracking-widest mb-4 italic">Valor por TV
+                        / dispositivo</p> -->
+
+                    <!-- <p class="text-sm text-slate-600 mb-6 font-medium"></p> -->
+
+                    <p class="text-xs bg-indigo-50 text-indigo-800 p-2 rounded-lg font-semibold inline-block mb-4">
+                        Ideal para quem quer começar com uma comunicação
+                        profissional e clara no seu espaço.
+                    </p>
+
+                    <ul class="space-y-4 mb-10 flex-grow">
+                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            Tudo do Plano Start
+                        </li>
+                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                            <i class="fas fa-plus-circle text-indigo-500 mt-1 mr-3"></i>
+                            Até 6 propagandas ativas na programação
+                        </li>
+                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            Escolha exatamente o que deseja apresentar
                         </li>
                         <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
                             <i class="fas fa-star text-yellow-400 mt-1 mr-3"></i>
                             Nós cuidamos de tudo: criação, organização e funcionamento
                         </li>
+                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            Templates animados padrão MagPlay, já validados
+                        </li>
+                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            Programação organizada e mantida mensalmente
+                        </li>
+                        <!-- <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            Barra fixa com hora, clima e identidade
+                        </li> -->
+
                     </ul>
 
-                    <div class="bg-slate-100 p-5 rounded-2xl mb-8 border border-slate-200">
-                        <div class="flex items-center gap-2 mb-1">
-                            <i class="fas fa-info-circle text-slate-400"></i>
-                            <h5 class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Informação
-                                Contratual</h5>
-                        </div>
-                        <p class="text-xs text-slate-600 leading-relaxed font-medium">Renovação simples. Sem taxas de
-                            instalação ocultas.</p>
-                    </div>
-
-                    <a :href="getWhatsAppLink('start')"
+                    <a target="_blank" :href="getWhatsAppLink('start')"
                         class="block text-center py-5 rounded-2xl border-2 border-slate-900 text-slate-900 font-black hover:bg-slate-900 hover:text-white transition uppercase tracking-widest text-sm shadow-md">
                         Quero o Plano Start
                     </a>
@@ -396,46 +615,49 @@
                     class="relative bg-white rounded-[2.5rem] p-10 shadow-2xl border-4 border-indigo-500 transition-all hover:scale-[1.02] transform lg:translate-y-[-10px] flex flex-col">
                     <div
                         class="absolute -top-5 left-1/2 -translate-x-1/2 mag-gradient text-white text-[10px] font-black py-2 px-6 rounded-full uppercase tracking-widest shadow-lg">
-                        Foco Total em Vendas
+                        Foco em Vendas
                     </div>
                     <div class="flex items-center gap-2 mb-2">
-                        <i class="fas fa-square text-purple-600 text-lg"></i>
-                        <h4 class="text-lg font-black mag-text-gradient uppercase tracking-tighter">PLANO PRO</h4>
+                        <i class="fas fa-rocket text-indigo-600 text-lg"></i>
+                        <h4 class="text-lg font-black mag-text-gradient uppercase tracking-tighter">PRO</h4>
                     </div>
-                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">Comunicação Estratégica
-                    </p>
 
                     <div class="flex flex-col mb-4">
                         <div class="flex items-baseline">
-                            <span class="text-4xl font-black text-slate-900"
-                                x-text="billing === 'semestral' ? 'R$ 329' : 'R$ 299'"></span>
-                            <span class="text-slate-400 font-bold ml-2">/ mês</span>
+                            <span class="text-2xl font-black text-slate-900"
+                                x-text="billing === 'semestral' ? 'de R$ 329 por' : 'R$ 299'"></span>
                         </div>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-4xl font-black text-neon-mag">R$</span>
+                            <span class="text-6xl font-black text-neon-mag"
+                                x-text="billing === 'semestral' ? '249' : '299'"></span>
+                            <span class="text-sm">/ 1º MÊS</span>
+                            <!-- <span class="text-slate-400 font-bold ml-2">/ mês</span> -->
+                        </div>
+
                         <p x-show="billing === 'anual'" x-cloak
                             class="text-[11px] font-bold text-green-600 uppercase mt-1">
                             <i class="fas fa-tags mr-1"></i> Economia garantida no plano ANUAL
                         </p>
                     </div>
 
-                    <p class="text-[10px] font-bold text-indigo-500 uppercase tracking-widest mb-4 italic">Valor por TV
-                        / dispositivo</p>
-                    <p class="text-xs bg-indigo-50 text-indigo-800 p-2 rounded-lg font-semibold inline-block mb-6"><i
-                            class="fas fa-check mr-1"></i> Player MagPlay incluso em comodato</p>
+                    <!-- <p class="text-[10px] font-bold text-indigo-500 uppercase tracking-widest mb-4 italic">Valor por TV
+                        / dispositivo</p> -->
 
-                    <p class="text-sm text-slate-600 mb-8 font-medium">Para negócios que querem usar a TV como uma
-                        ferramenta ativa de vendas.</p>
+                    <p class="text-xs bg-indigo-50 text-indigo-800 p-2 rounded-lg font-semibold inline-block mb-6">
+                        Para negócios que querem usar a TV como uma
+                        ferramenta ativa de vendas.
+                    </p>
 
-                    <div class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4 border-b pb-2">Tudo do
-                        Plano Start, mais:</div>
 
                     <ul class="space-y-4 mb-10 flex-grow">
                         <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
-                            <i class="fas fa-plus-circle text-indigo-500 mt-1 mr-3"></i>
-                            Até 10 conteúdos ativos na programação
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            Tudo do Plano Start
                         </li>
                         <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
-                            <i class="fas fa-clock text-indigo-500 mt-1 mr-3"></i>
-                            Até 15 segundos por conteúdo
+                            <i class="fas fa-plus-circle text-indigo-500 mt-1 mr-3"></i>
+                            Até 10 propagandas ativas na programação
                         </li>
                         <li class="flex items-start text-sm font-bold text-slate-800 leading-tight">
                             <i class="fas fa-star text-yellow-400 mt-1 mr-3"></i>
@@ -446,35 +668,21 @@
                             </div>
                         </li>
                         <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
-                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <i class="fas fa-plus-circle text-indigo-500 mt-1 mr-3"></i>
                             Promoções rotativas e maior variedade visual
                         </li>
                         <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
-                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
-                            Mensagens automáticas de contexto (dia, data)
+                            <i class="fas fa-plus-circle text-indigo-500 mt-1 mr-3"></i>
+                            Prioridade de atualização
                         </li>
                         <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
-                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
-                            Comunicação mais dinâmica e viva no ambiente
-                        </li>
-                        <li class="flex items-start text-sm font-semibold text-slate-600 leading-tight">
-                            <i class="fas fa-chart-line text-green-500 mt-1 mr-3"></i>
+                            <i class="fas fa-plus-circle text-indigo-500 mt-1 mr-3"></i>
                             Otimização mensal com foco em conversão
                         </li>
                     </ul>
 
-                    <div class="bg-slate-900 p-5 rounded-2xl mb-8 border border-white/5">
-                        <div class="flex items-center gap-2 mb-1">
-                            <i class="fas fa-lock text-indigo-400"></i>
-                            <h5 class="text-[10px] font-black text-indigo-400 uppercase tracking-widest">Condição
-                                Contratual</h5>
-                        </div>
-                        <p class="text-xs text-white/80 leading-relaxed font-medium">Contrato mínimo de 6 meses.</p>
-                        <p class="text-[10px] text-slate-400 mt-2 italic">Ideal para quem quer vender mais e ter uma
-                            comunicação estratégica.</p>
-                    </div>
 
-                    <a :href="getWhatsAppLink('pro')"
+                    <a target="_blank" :href="getWhatsAppLink('pro')"
                         class="block text-center py-5 rounded-2xl mag-gradient text-white font-black shadow-xl shadow-indigo-500/30 hover:opacity-90 transition uppercase tracking-widest text-sm">
                         Quero o Plano Pro
                     </a>
@@ -646,7 +854,7 @@
         <div class="max-w-4xl mx-auto px-4">
             <h2 class="text-4xl md:text-6xl font-extrabold mb-8 leading-tight uppercase tracking-tighter">Sua TV
                 trabalhando pela sua marca.</h2>
-            <p class="text-xl mb-6 opacity-80 font-medium italic">📍 Atendemos Santa Maria-DF e região.</p>
+            <p class="text-xl mb-6 opacity-80 font-medium italic">📍 Atendemos Brasília-DF e região.</p>
 
             <div class="flex justify-center space-x-6 mb-12">
                 <a :href="instaUrl" target="_blank"
@@ -668,10 +876,10 @@
     </footer>
 
     <!-- Botão WhatsApp Flutuante -->
-    <a :href="getSaibaMaisLink()"
+    <!-- <a :href="getSaibaMaisLink()"
         class="fixed bottom-8 right-8 z-[1000] bg-[#25D366] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform active:scale-90">
         <i class="fab fa-whatsapp text-3xl"></i>
-    </a>
+    </a> -->
 
 </body>
 
